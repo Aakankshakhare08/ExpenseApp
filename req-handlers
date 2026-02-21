@@ -1,0 +1,110 @@
+const express = require('express')//npm install express
+const mongoose = require('mongoose')//npm install mongoose
+const cors = require('cors')//npm install cors
+const app = express()
+const port = 3050
+
+app.use(express.json())//parse incoming json data
+app.use(cors())//browser be available to read data
+
+
+/*//request handler- create
+app.post('/api/categories',(req,res) => {
+    const body = req.body
+    const c1 = new Category()
+    c1.name = body.name
+    c1.save()
+    .then((cat) => {
+        res.json(cat)
+    })
+    .catch((err) =>{
+        res.json(err)
+    })
+})
+
+//request handler - read
+app.get('/api/categories', (req,res) => {
+    Category.find()
+      .then((categories) =>{
+        res.json(categories)
+      })
+      .catch((err) => {
+        res.json(err)
+      })
+})
+
+//request handler-delete
+app.delete('/api/categories/:id', (req,res) =>{
+   const id = req.params.id
+    Category.findByIdAndDelete(id)
+    .then((cat) =>{
+        res.json(cat)
+    })
+    .catch((err) => {
+        res.json(err)
+    })
+
+})
+//request handler -update
+app.put('/api/categories/:id', (req,res) => {
+    const id = req.params.id
+    const body = req.body
+    Category.findByIdAndUpdate(id,body, { new: true, runValidators: true })
+    .then((cat) => {
+        res.json(cat)
+    })
+    .catch((err)=>{
+        res.json(err)
+    })
+}) */
+
+//request handle -list
+app.get('/api/expenses', (req,res) => {
+    Expense.find()
+    .then((expense) => {
+        res.json(expense)
+    })
+    .catch((err) => {
+        res.json(err)
+    })
+})
+//request handler -create
+app.post('/api/expenses', (req,res) => {
+    const body = req.body
+    const exp = new Expense(body)
+    exp.save()
+    .then((expObj) => {
+        res.json(expObj)
+    })
+    .catch((err) => {
+        res.json(err)
+    })
+})
+
+//request handler-delete
+app.delete('/api/expenses/:id', (req,res) => {
+    const id = req.params.id
+    Expense.findByIdAndDelete(id)
+    .then((exp) => {
+        res.json(exp)
+    })
+    .catch((err) => {
+        res.json(err)
+    })
+})
+//request handler-update
+app.put('/api/expenses/:id',(req,res) => {
+    const id = req.params.id
+    const body = req.body
+    Expense.findByIdAndUpdate(id,body, { new: true, runValidators: true})
+    .then((exp) => {
+        res.json(exp)
+    })
+    .catch((err) => {
+        res.json(err)
+    })
+})
+
+app.listen(3050, ()=>{
+    console.log('expense app is successfully running on port ' + port)
+})
